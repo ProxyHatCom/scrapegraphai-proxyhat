@@ -13,7 +13,7 @@ Route [ScrapeGraphAI](https://github.com/ScrapeGraphAI/Scrapegraph-ai) LLM scrap
 
 ## Why
 
-ScrapeGraphAI drives a real browser (Playwright) to render pages before the LLM reads them. From a datacenter IP that browser gets flagged, CAPTCHA-walled, and blocked. This package plugs ProxyHat's residential IPs (50M+ across 148+ countries) into ScrapeGraphAI through the exact hook it already supports — `graph_config["loader_kwargs"]["proxy"]` — with one pinned residential IP for the whole scrape by default, so pagination and JS interactions stay on one consistent identity. No fork, no boilerplate.
+ScrapeGraphAI drives a real browser (Playwright) to render pages before the LLM reads them. From a datacenter IP that browser gets flagged, CAPTCHA-walled, and blocked. This package plugs ProxyHat's residential IPs (50M+ across 195+ countries) into ScrapeGraphAI through the exact hook it already supports — `graph_config["loader_kwargs"]["proxy"]` — with one pinned residential IP for the whole scrape by default, so pagination and JS interactions stay on one consistent identity. No fork, no boilerplate.
 
 ## Install
 
@@ -110,6 +110,14 @@ Set a custom lifetime with `sticky="2h"`.
 ## How it works
 
 ScrapeGraphAI reads a proxy at `graph_config["loader_kwargs"]["proxy"]` and hands it to its `ChromiumLoader` (and on to Playwright) as a Playwright-style `{server, username, password}` mapping. `proxyhat_proxy(...)` resolves your gateway credentials (via the official [`proxyhat`](https://pypi.org/project/proxyhat/) SDK — an API key auto-picks an active sub-user, or pass `username`/`password`), then builds exactly that mapping: `server` is the ProxyHat gateway (`http://gate.proxyhat.com:8080`, or `socks5://…:1080`) and `username` carries ProxyHat's targeting grammar (`<user>-country-us-sid-<id>-ttl-30m`). `proxyhat_graph_config(...)` just merges that dict into `loader_kwargs.proxy` over your config. A sticky username pins one residential IP; a rotating one makes the gateway hand out a fresh IP per connection.
+
+## Parallel use
+
+A sticky `sid` pins one exit IP, and one `sid` saturates at roughly 4-5 parallel tunnels — past that the gateway starts refusing connections. Each `proxyhat_graph_config(...)` / `proxyhat_proxy_url(...)` call mints its own `sid`, so build one config per parallel graph/worker instead of sharing one. For bulk scraping pass `sticky=False` to rotate.
+
+## Docs
+
+Full gateway reference (username grammar, ports, sticky vs rotating, city needs region): <https://docs.proxyhat.com/connecting>. Agent-oriented notes: [AGENTS.md](AGENTS.md).
 
 ## License
 

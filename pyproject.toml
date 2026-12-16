@@ -4,11 +4,11 @@ build-backend = "hatchling.build"
 
 [project]
 name = "scrapegraphai-proxyhat"
-version = "0.1.1"
+version = "0.1.2"
 description = "ProxyHat residential proxies for ScrapeGraphAI — inject a geo-targeted, sticky-or-rotating proxy straight into your graph_config."
 readme = "README.md"
 license = "MIT"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 authors = [{ name = "ProxyHat", email = "support@proxyhat.com" }]
 keywords = [
     "scrapegraphai",
@@ -32,7 +32,7 @@ classifiers = [
     "Topic :: Internet :: Proxy Servers",
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
 ]
-dependencies = ["proxyhat>=0.2.0"]
+dependencies = ["proxyhat>=0.2.0,<1.0"]
 
 [project.urls]
 Homepage = "https://proxyhat.com"
@@ -43,7 +43,7 @@ Repository = "https://github.com/ProxyHatCom/scrapegraphai-proxyhat"
 # scrapegraphai is a heavy peer/optional dependency (LLM + Playwright stack).
 # proxyhat_graph_config() / proxyhat_proxy() build the config without it; install
 # scrapegraphai yourself to actually run a graph.
-scrapegraphai = ["scrapegraphai>=1.30"]
+scrapegraphai = ["scrapegraphai>=1.30,<3"]
 dev = ["pytest>=7.0", "ruff>=0.4"]
 
 [tool.hatch.build.targets.wheel]
