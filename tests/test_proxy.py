@@ -75,7 +75,7 @@ class TestProxyUrl:
 
     def test_url_sticky_and_socks5(self):
         url = proxyhat_proxy_url(username="ph-1", password="pw", protocol="socks5")
-        assert url.startswith("socks5://ph-1-country-any")
+        assert url.startswith("socks5h://ph-1-country-any")
         assert "-sid-" in url and "-ttl-30m" in url
         assert url.endswith("@gate.proxyhat.com:1080")
 
