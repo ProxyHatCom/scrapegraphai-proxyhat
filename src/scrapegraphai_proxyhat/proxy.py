@@ -23,7 +23,7 @@ from proxyhat import (
     build_proxy_username,
 )
 
-from scrapegraphai_proxyhat._resolve import resolve_credentials
+from scrapegraphai_proxyhat._resolve import require_region_for_city, resolve_credentials
 
 # Sensible default for a scraping run: pin one residential IP for the whole
 # session so a multi-page scrape (pagination, JS clicks, retries) looks like a
@@ -68,6 +68,7 @@ def proxyhat_proxy(
         password=password,
         sub_user=sub_user,
     )
+    require_region_for_city(region, city)
     gateway_username = build_proxy_username(
         user,
         country=country,
@@ -109,6 +110,7 @@ def proxyhat_proxy_url(
         password=password,
         sub_user=sub_user,
     )
+    require_region_for_city(region, city)
     return build_connection_url(
         username=user,
         password=pw,
