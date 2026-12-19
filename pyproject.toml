@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "scrapegraphai-proxyhat"
-version = "0.2.0"
+version = "0.3.0"
 description = "ProxyHat residential proxies for ScrapeGraphAI — inject a geo-targeted, sticky-or-rotating proxy straight into your graph_config."
 readme = "README.md"
 license = "MIT"
@@ -32,7 +32,7 @@ classifiers = [
     "Topic :: Internet :: Proxy Servers",
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
 ]
-dependencies = ["proxyhat>=0.3.0,<0.4"]
+dependencies = ["proxyhat>=0.5,<0.6"]
 
 [project.urls]
 Homepage = "https://proxyhat.com"
