@@ -5,6 +5,7 @@ from scrapegraphai_proxyhat.proxy import (
     proxyhat_graph_config,
     proxyhat_proxy,
     proxyhat_proxy_url,
+    release_proxy,
 )
 
 __all__ = [
@@ -12,6 +13,7 @@ __all__ = [
     "proxyhat_graph_config",
     "proxyhat_proxy",
     "proxyhat_proxy_url",
+    "release_proxy",
     "resolve_credentials",
 ]
-__version__ = "0.2.0"
+__version__ = "0.3.0"
