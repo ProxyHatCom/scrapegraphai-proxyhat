@@ -13,7 +13,7 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 - **Breaking for remote browsers:** a browser in another container or on another host cannot reach `127.0.0.1`; set `PROXYHAT_LOCAL_FORWARDER=0` to get the 0.2 behaviour (gateway and login in the config).
 
 ### Added
-- `release_proxy(config_or_proxy)` stops the forwarder behind a `proxyhat_graph_config()` or `proxyhat_proxy()` result.
+- `release_proxy(config_or_proxy)` stops the forwarder behind a `proxyhat_graph_config()` or `proxyhat_proxy()` result; it takes `server` out of the dict, so a second release is a no-op.
 
 ## [0.2.0] - 2026-12-16
 

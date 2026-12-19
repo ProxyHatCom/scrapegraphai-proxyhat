@@ -105,8 +105,10 @@ def release_proxy(proxy: dict[str, Any]) -> None:
 
     Takes what :func:`proxyhat_proxy` or :func:`proxyhat_graph_config` returned.
     Each call to those started (or shared) one forwarder; release it once the graph
-    has run. A gateway dict (``PROXYHAT_LOCAL_FORWARDER=0``) or a config without a
-    proxy is ignored, and so is a second release.
+    has run. The release takes ``server`` out of the dict, so the dict no longer
+    points at the forwarder: a second release of it is ignored and cannot drop the
+    reference another graph holds on a shared forwarder. A gateway dict
+    (``PROXYHAT_LOCAL_FORWARDER=0``) or a config without a proxy is ignored.
     """
     loader_kwargs = proxy.get("loader_kwargs")
     if isinstance(loader_kwargs, dict):
@@ -114,6 +116,7 @@ def release_proxy(proxy: dict[str, Any]) -> None:
     server = proxy.get("server") if isinstance(proxy, dict) else None
     if not isinstance(server, str) or not server.removeprefix("http://").startswith("127.0.0.1:"):
         return
+    del proxy["server"]
     release_local_proxy("http://" + server.removeprefix("http://"))
 
 
@@ -175,7 +178,9 @@ def proxyhat_graph_config(
     Pass your existing ``graph_config`` as ``base_config`` — your ``llm`` and any
     other keys are preserved; only ``loader_kwargs.proxy`` is set/overwritten.
     Any other ``loader_kwargs`` you already have (``requires_js_support``,
-    ``storage_state`` …) are kept. ``base_config`` is not mutated.
+    ``storage_state`` …) are kept. ``base_config`` is not mutated, and a forwarder
+    behind a proxy it already had is not released here (another graph may still
+    use it): pass ``base_config`` to :func:`release_proxy` yourself if it is done.
 
     ```python
     from scrapegraphai.graphs import SmartScraperGraph

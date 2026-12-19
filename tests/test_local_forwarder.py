@@ -101,8 +101,10 @@ def test_graph_config_carries_the_local_proxy():
 
 def test_release_stops_the_forwarder_of_a_dict_or_a_graph_config():
     proxy = proxyhat_proxy(username="ph-1", password="secret")
+    server = proxy["server"]
     release_proxy(proxy)
-    assert not _is_listening(proxy["server"])
+    assert not _is_listening(server)
+    assert "server" not in proxy
     release_proxy(proxy)  # a second release is ignored
 
     config = proxyhat_graph_config({}, username="ph-1", password="secret")
@@ -116,10 +118,13 @@ def test_rotating_proxies_share_one_forwarder_until_both_are_released():
     second = proxyhat_proxy(username="ph-1", password="secret", sticky=False)
     assert first == second
     assert _refs_of(first["server"]) == 2
+    server = second["server"]
     release_proxy(first)
-    assert _is_listening(second["server"])
+    release_proxy(first)  # a second release of one dict keeps the other's reference
+    assert _refs_of(server) == 1
+    assert _is_listening(server)
     release_proxy(second)
-    assert not _is_listening(second["server"])
+    assert not _is_listening(server)
 
 
 def test_each_sticky_proxy_gets_its_own_forwarder():
